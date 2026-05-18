@@ -32,7 +32,7 @@ sudo apt install build-essential
 
 ### 驅動來源
 
-Edimax 官方驅動：`EW-7811Un_V2_Linux_Driver_1.0.1.3`
+Edimax 官方驅動：[EW-7811Un_V2_Linux_Driver_1.0.1.3.zip](https://download.edimax.com/mw/cufiles/files/download/Driver_Utility/EW-7811Un_V2/EW-7811Un_V2_Linux_Driver_1.0.1.3.zip)
 
 ### 修復的編譯問題
 
@@ -85,7 +85,7 @@ sudo sh -c 'printf "cfg80211\n8188eu\n" > /etc/modules-load.d/8188eu.conf'
 
 ### 驅動來源
 
-Edimax 官方驅動：`EW-7611UXB_Linux_Driver_1.0.0.0`（驅動版本 v1.19.10-78）
+Edimax 官方驅動：[EW-7611UXB_Linux_Driver_1_0_0_0.zip](https://download.edimax.com/mw/cufiles/files/download/Driver_Utility/EW-7611UXB/EW-7611UXB_Linux_Driver_1_0_0_0.zip)（驅動版本 v1.19.10-78）
 
 > **注意**：EW-7611UXB 是 WiFi + Bluetooth 複合裝置。Bluetooth 在 Ubuntu 24.04 上原生支援，此處僅處理 WiFi 驅動。
 
