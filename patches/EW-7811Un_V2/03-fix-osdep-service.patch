@@ -1,0 +1,31 @@
+--- a/os_dep/osdep_service.c
++++ b/os_dep/osdep_service.c
+@@ Description: Fix three kernel API changes in osdep_service.c
+
+## Fix 1: complete_and_exit -> kthread_complete_and_exit (kernel >= 5.17)
+Replace:
+  complete_and_exit(comp, 0);
+With:
+  #if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 17, 0))
+  kthread_complete_and_exit(comp, 0);
+  #else
+  complete_and_exit(comp, 0);
+  #endif
+
+## Fix 2: mm_segment_t / get_fs / set_fs / KERNEL_DS removed (kernel >= 5.18)
+Wrap the following in isFileReadable(), retriveFromFile(), storeToFile()
+with #if (LINUX_VERSION_CODE < KERNEL_VERSION(5, 18, 0)):
+  - mm_segment_t oldfs;
+  - oldfs = get_fs();
+  - set_fs(KERNEL_DS);
+  - set_fs(oldfs);
+
+## Fix 3: prandom_u32 -> get_random_u32 (kernel >= 6.1)
+In rtw_random32(), replace:
+  return prandom_u32();
+With:
+  #if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 1, 0))
+  return get_random_u32();
+  #else
+  return prandom_u32();
+  #endif

@@ -1,0 +1,14 @@
+--- a/core/rtw_br_ext.c
++++ b/core/rtw_br_ext.c
+@@ Description: Wrap IPX/AppleTalk code for kernel < 5.15.0
+@@ IPX protocol support was removed from the Linux kernel in 5.15.
+@@ net/ipx.h and linux/atalk.h no longer exist.
+
+Wrap with #if (LINUX_VERSION_CODE < KERNEL_VERSION(5, 15, 0)):
+- #include <net/ipx.h>
+- #include <linux/atalk.h>
+- __nat25_generate_ipx_network_addr_with_node()
+- __nat25_generate_ipx_network_addr_with_socket()
+- __nat25_generate_apple_network_addr()
+- All ETH_P_IPX, ETH_P_ATALK, ETH_P_AARP case handlers in __nat25_network_hash()
+  and the main NAT25 handling function

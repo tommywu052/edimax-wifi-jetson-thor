@@ -1,0 +1,19 @@
+--- a/os_dep/linux/recv_linux.c
++++ b/os_dep/linux/recv_linux.c
+@@ Description: Fix GRO_DROP macro removal for kernel >= 5.12
+
+In the rtw_napi_gro_receive function call site, wrap the GRO_DROP check:
+
+Replace:
+  ret = napi_gro_receive(napi, skb);
+  if (ret != GRO_DROP)
+      ...
+
+With:
+  ret = napi_gro_receive(napi, skb);
+  #if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 12, 0))
+  /* GRO_DROP no longer exists; napi_gro_receive always succeeds or frees */
+  #else
+  if (ret != GRO_DROP)
+  #endif
+      ...

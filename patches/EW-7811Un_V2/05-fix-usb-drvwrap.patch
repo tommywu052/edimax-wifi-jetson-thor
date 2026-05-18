@@ -1,0 +1,20 @@
+--- a/os_dep/linux/usb_intf.c
++++ b/os_dep/linux/usb_intf.c
+@@ Description: Fix usb_driver drvwrap removal for kernel >= 5.19
+@@ Same fix as EW-7611UXB patch 03.
+
+Replace:
+-#if (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 19))
+-	.usbdrv.drvwrap.driver.shutdown = rtw_dev_shutdown,
+-#else
+-	.usbdrv.driver.shutdown = rtw_dev_shutdown,
+-#endif
+
+With:
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 19, 0))
++	.usbdrv.driver.shutdown = rtw_dev_shutdown,
++#elif (LINUX_VERSION_CODE >= KERNEL_VERSION(2, 6, 19))
++	.usbdrv.drvwrap.driver.shutdown = rtw_dev_shutdown,
++#else
++	.usbdrv.driver.shutdown = rtw_dev_shutdown,
++#endif

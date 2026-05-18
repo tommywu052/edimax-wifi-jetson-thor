@@ -1,0 +1,9 @@
+--- a/os_dep/linux/rtw_proc.c
++++ b/os_dep/linux/rtw_proc.c
+@@ Description: Fix PDE_DATA -> pde_data rename (kernel >= 5.17)
+
+Add at the top of the file (after includes):
+
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(5, 17, 0))
++#define PDE_DATA(inode) pde_data(inode)
++#endif

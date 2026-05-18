@@ -1,0 +1,18 @@
+--- a/os_dep/linux/os_intfs.c
++++ b/os_dep/linux/os_intfs.c
+@@ Description: Fix strlcpy and netif_napi_add in os_intfs.c
+
+## Fix 1: strlcpy -> strscpy
+Replace all strlcpy calls with strscpy in rtw_ethtool_get_drvinfo():
+  - strscpy(info->driver, ..., sizeof(info->driver));
+  - strscpy(info->version, ..., sizeof(info->version));
+
+## Fix 2: netif_napi_add weight parameter removed (kernel >= 6.1)
+Replace:
+  netif_napi_add(ndev, &adapter->napi, rtw_recv_napi_poll, RTL_NAPI_WEIGHT);
+With:
+  #if (LINUX_VERSION_CODE >= KERNEL_VERSION(6, 1, 0))
+  netif_napi_add(ndev, &adapter->napi, rtw_recv_napi_poll);
+  #else
+  netif_napi_add(ndev, &adapter->napi, rtw_recv_napi_poll, RTL_NAPI_WEIGHT);
+  #endif

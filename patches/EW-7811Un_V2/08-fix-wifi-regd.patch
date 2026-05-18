@@ -1,0 +1,9 @@
+--- a/os_dep/linux/wifi_regd.c
++++ b/os_dep/linux/wifi_regd.c
+@@ Description: Fix REGULATORY_IGNORE_STALE_KICKOFF removal (kernel >= 6.4)
+
+Wrap with version check:
+-	wiphy->regulatory_flags |= REGULATORY_IGNORE_STALE_KICKOFF;
++#if (LINUX_VERSION_CODE >= KERNEL_VERSION(3, 19, 0)) && (LINUX_VERSION_CODE < KERNEL_VERSION(6, 4, 0))
++	wiphy->regulatory_flags |= REGULATORY_IGNORE_STALE_KICKOFF;
++#endif

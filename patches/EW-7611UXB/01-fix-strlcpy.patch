@@ -1,0 +1,14 @@
+--- a/os_dep/linux/os_intfs.c
++++ b/os_dep/linux/os_intfs.c
+@@ Description: Replace all strlcpy() calls with strscpy()
+@@ strlcpy is no longer available in kernel 6.8+, use strscpy instead.
+@@ Apply with: sed -i 's/strlcpy/strscpy/g' os_dep/linux/os_intfs.c
+
+Replace all occurrences of strlcpy -> strscpy in os_dep/linux/os_intfs.c
+
+Affected lines (5 occurrences):
+- strscpy(info->driver, wiphy_dev(wdev->wiphy)->driver->name, sizeof(info->driver));
+- strscpy(info->driver, "N/A", sizeof(info->driver));
+- strscpy(info->version, DRIVERVERSION, sizeof(info->version));
+- strscpy(info->fw_version, "N/A", sizeof(info->fw_version));
+- strscpy(info->bus_info, dev_name(wiphy_dev(wdev->wiphy)), sizeof(info->bus_info));
